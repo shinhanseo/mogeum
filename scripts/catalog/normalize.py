@@ -117,8 +117,9 @@ def canonicalize(rows):
         year=re.search(r'(?<!\d)(?:19|20)\d{2}(?!\d)',primary['name']) if primary['category']=='wine' else None
         if year: edition_parts.insert(0,'제품명 표기 연도 '+year.group(0))
         elif primary['category']=='wine': edition_parts.insert(0,'빈티지 미확인')
-        source_kind='retailer' if primary['source']['provider']=='dailyshot' else 'public-dataset'
-        source_title='데일리샷 · 제품 정보' if source_kind=='retailer' else 'aT·더술 · 전통주 제품 정보'
+        provider=primary['source']['provider']
+        source_kind='producer' if provider=='brewdog-official' else 'retailer' if provider=='dailyshot' else 'public-dataset'
+        source_title='BrewDog · 공식 제품 정보' if provider=='brewdog-official' else '데일리샷 · 제품 정보' if provider=='dailyshot' else 'aT·더술 · 전통주 제품 정보'
         document={'id':product_id,'familyId':family_id,'name':primary['name'],'category':primary['category'],
             'edition':' · '.join(edition_parts)[:300] or '출처 제품명 기준 · 세부 판본 확인',
             'aliases':aliases,'baseAliases':[],'features':features,
