@@ -346,7 +346,8 @@ def image_job(root, row):
     db = connect(root)
     try:
         host = urllib.parse.urlsplit(url).hostname
-        if host not in ('thesool.com', 'd1e2y5wc27crnp.cloudfront.net'):
+        official_brewdog = product_id.startswith('brewdog-official-') and host == 'cdn.shopify.com' and urllib.parse.urlsplit(url).path.startswith('/s/files/1/0822/7281/3382/')
+        if host not in ('thesool.com', 'd1e2y5wc27crnp.cloudfront.net') and not official_brewdog:
             raise ValueError('Image origin requires review: ' + str(host))
         data, content_type = fetch(url)
         if not (content_type.startswith('image/') or content_type == 'application/octet-stream'):
