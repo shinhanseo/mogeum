@@ -56,7 +56,8 @@ test('note response loss preserves serialized observations and operation ID for 
     fixture.recover();
     const result = await fixture.repository.save(draft, operation, 1, '과일 향.', false);
     assert.equal(result.replayed, true);
-    assert.equal(fixture.payloads.length, 2);
+    assert.equal(fixture.payloads.length, 3);
     assert.deepEqual(fixture.payloads[0], fixture.payloads[1]);
+    assert.deepEqual(fixture.payloads[1], fixture.payloads[2]);
   } finally { fixture.close(); }
 });
