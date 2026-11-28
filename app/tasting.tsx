@@ -2,6 +2,7 @@ import {LoadingSkeleton,ScreenSkeleton} from "../src/components/LoadingSkeleton"
 import { useEffect, useRef, useState } from 'react';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../src/features/auth/AuthProvider';
 import { getSupabase } from '../src/lib/supabase';
 import { colors, typography } from '../src/theme/tokens';
@@ -74,5 +75,5 @@ function ConnectedTasting({ owner, recordId }: {owner:string;recordId:string}) {
   }
   if(draft)return <><TastingComposer initial={draft} onChange={value=>{void persistDraft(value).catch(()=>setError('임시 저장에 실패했어요.'));}} onSave={save} onClose={close}/>{!!error&&<Text accessibilityRole="alert" style={{...typography.caption,color:colors.primary,padding:12}}>{error}</Text>}</>;
   if(loading)return <ScreenSkeleton kind="question"/>;
-  return <View style={{flex:1,backgroundColor:colors.background,justifyContent:'flex-start',padding:24,gap:16}}>{loading?<LoadingSkeleton kind="question"/>:<><Text style={{...typography.body,color:colors.text}}>{error||'기본 기록을 저장했어요.'}</Text><Button label="술장으로 돌아가기" onPress={close}/></>}{category&&<ModeSheet visible={modeSheet} category={category} onChoose={chooseMode} onClose={close}/>}</View>;
+  return <SafeAreaView style={{flex:1,backgroundColor:colors.background,justifyContent:'flex-start',padding:24,gap:16}}>{loading?<LoadingSkeleton kind="question"/>:<><Text style={{...typography.body,color:colors.text}}>{error||'기본 기록을 저장했어요.'}</Text><Button label="술장으로 돌아가기" onPress={close}/></>}{category&&<ModeSheet visible={modeSheet} category={category} onChoose={chooseMode} onClose={close}/>}</SafeAreaView>;
 }

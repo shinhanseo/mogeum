@@ -358,8 +358,8 @@ export function MenuScreen(p: Props) {
                   </View>
                   {productCandidates(item.name, products).length > 1 && (
                     <Text style={s.body}>
-                      빈티지를 확인해 주세요. 다른 연도라면 제품을 선택하지
-                      않아도 돼요.
+                      이름이 비슷한 제품이 있어요. 용량·도수와 와인의 빈티지,
+                      위스키의 숙성 연수를 확인하고 같은 제품만 선택해 주세요.
                     </Text>
                   )}
                   {productCandidates(item.name, products).map((candidate) => (
