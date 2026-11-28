@@ -19,3 +19,8 @@ class BrewdogTests(unittest.TestCase):
   self.assertEqual(rows[0]['document']['source']['kind'],'producer')
   self.assertEqual(rows[0]['document']['source']['title'],'BrewDog · 공식 제품 정보')
   self.assertEqual(rows[0]['state'],'identity-only')
+ def test_detail_only_uses_explicit_visible_labels(self):
+  from enrich_brewdog import detail_attributes
+  attrs=detail_attributes(b'<script>ABV 99%</script><div class="product__right"><h1>IPA</h1><div class="product-details__info">ABV 5.4%</div><h2>Ingredients</h2><p>Water, hops</p><h2>Brew sheet</h2></div><aside>ABV 99%</aside>')
+  self.assertEqual(attrs,{'도수':'5.4%','원재료':'Water, hops'})
+  self.assertEqual(detail_attributes(b'<p>Save 20% today</p><aside>Recommended beer ABV 99%</aside>'),{})
