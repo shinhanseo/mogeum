@@ -27,6 +27,8 @@ export function createHomeLoader(ports: {
       const active = () => version === generation;
       ports.publish({ status: "loading" });
       try {
+        // Start independent reads together; attach rejection handling immediately.
+        const recommendation = ports.discovery().catch(() => null);
         const context = await ports.context();
         if (!active()) return;
         let data: HomeData = {
@@ -44,7 +46,7 @@ export function createHomeLoader(ports: {
             ports.publish({ status: "ready", data });
           })(),
           (async () => {
-            const discovery = await ports.discovery().catch(() => null);
+            const discovery = await recommendation;
             if (!active()) return;
             const latest = await ports.context();
             if (!active()) return;

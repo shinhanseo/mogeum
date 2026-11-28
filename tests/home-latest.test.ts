@@ -122,3 +122,24 @@ test("recommendations from a different taste hash never appear", async () => {
     assert.equal(last.data.recommendationState, "unavailable");
   }
 });
+
+test("recommendation starts before slow context resolves without exposing results early", async () => {
+  const slowContext = deferred<TasteContext>();
+  const states: HomeLoadState[] = [];
+  let started = false;
+  let reads = 0;
+  const loader = createHomeLoader({
+    context: () => ++reads === 1 ? slowContext.promise : Promise.resolve(context),
+    photos: async () => ({}),
+    discovery: async () => { started = true; return discovery; },
+    publish: state => states.push(state),
+  });
+  const pending = loader.load();
+  assert.equal(started, true);
+  assert.deepEqual(states, [{status: "loading"}]);
+  slowContext.resolve(context);
+  await pending;
+  const last = states.at(-1);
+  assert.equal(last?.status, "ready");
+  if (last?.status === "ready") assert.equal(last.data.discovery, discovery);
+});
